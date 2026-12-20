@@ -565,6 +565,7 @@ def apply_event(state: State, event: dict) -> None:
 
     elif kind == "yank":
         state.yanks.add((event["package_key"], event["version"]))
+        state.closing_cache.clear()
 
     elif kind == "freeze":
         state.freezes.setdefault(event["deployment_id"], []).append(
