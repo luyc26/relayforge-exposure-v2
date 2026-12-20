@@ -209,7 +209,8 @@ class State:
             "releases": [dict(row) for row in self.release_log],
             "advisories": [self._advisory_document(self.advisories[key])
                            for key in sorted(self.advisories)],
-            "exposures": [dict(row) for row in self.exposure_log],
+            "exposures": [{name: value for name, value in row.items() if name != "via"}
+                          for row in self.exposure_log],
             "plans": [self._plan_document(self.plans[day]) for day in sorted(self.plans)],
             "yanks": [[pkg, version] for pkg, version in sorted(self.yanks)],
             "freezes": [[dep, start, end]
@@ -406,7 +407,7 @@ class State:
                 "likelihood": _doc_int(entry, "likelihood", 0, 1000),
                 "published_day": _doc_int(entry, "published_day", 0),
                 "exploited_day": (None if entry["exploited_day"] is None
-                                  else _doc_int(entry["exploited_day"], 0)),
+                                  else _doc_int(entry, "exploited_day", 0)),
             }
             state.advisories[advisory_id] = record
             state.by_package.setdefault(package_key(ecosystem, record["package"]),
@@ -436,7 +437,7 @@ class State:
                 "opened_day": _doc_int(entry, "opened_day", 0),
                 "fix_by": _doc_int(entry, "fix_by", 0),
                 "closed_day": (None if entry["closed_day"] is None
-                               else _doc_int(entry["closed_day"], 0)),
+                               else _doc_int(entry, "closed_day", 0)),
             }
             state.exposure_log.append(record)
             if record["closed_day"] is None:
