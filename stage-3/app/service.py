@@ -139,9 +139,6 @@ def _document_floor(doc: dict) -> int:
     for row in doc.get("token_events", []) or []:
         if isinstance(row, dict):
             consider(row.get("day"))
-    for row in doc.get("freezes", []) or []:
-        if isinstance(row, list) and len(row) == 3:
-            consider(row[2])
     return best
 
 
@@ -269,8 +266,9 @@ class State:
         state = cls()
         state.seq = _doc_int(doc, "seq", 0)
         state.highest_day = _doc_int(doc, "highest_day", 0)
-        state.as_of_floor = (_doc_int(doc, "as_of_floor", 0)
-                             if "as_of_floor" in doc else _document_floor(doc))
+        state.as_of_floor = max(
+            _doc_int(doc, "as_of_floor", 0) if "as_of_floor" in doc else 0,
+            _document_floor(doc))
 
         roles = doc.get("roles")
         if not isinstance(roles, dict) or set(roles) != {"feed", "scanner", "ops"}:
