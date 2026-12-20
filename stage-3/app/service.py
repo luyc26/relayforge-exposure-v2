@@ -421,7 +421,7 @@ class State:
                                                     "closed_day"} <= set(entry) \
                     or not set(entry) <= {"deployment_id", "advisory_id", "package", "version",
                                           "opened_day", "fix_by", "closed_day",
-                                          "ecosystem"}:
+                                          "ecosystem", "via"}:
                 raise validation_failed("bad object in import document")
             advisory = state.advisories.get(_doc_id(entry["advisory_id"]))
             if advisory is None:
@@ -444,6 +444,16 @@ class State:
                                       record["advisory_id"])] = record
                 state.open_by_deployment.setdefault(
                     record["deployment_id"], set()).add(record["advisory_id"])
+
+        tops_cache: dict = {}
+        for entry in state.exposure_log:
+            if entry["closed_day"] is not None:
+                continue
+            deployment_id = entry["deployment_id"]
+            if deployment_id not in tops_cache:
+                tops_cache[deployment_id] = deployment_tops(state, deployment_id)
+            key = package_key(entry["ecosystem"], entry["package"])
+            entry["via"] = tops_cache[deployment_id].get(key, [])
 
         plans = doc.get("plans")
         if not isinstance(plans, list):
