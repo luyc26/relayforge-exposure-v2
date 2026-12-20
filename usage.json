@@ -1,0 +1,109 @@
+{
+  "workspace": "/home/yclu/workspace/projects/relayforge-v2",
+  "sessions": 4,
+  "source": "OpenCode assistant-message records, grouped by the actual model on each message",
+  "models": {
+    "big-pickle": {
+      "input": 89295,
+      "cache_write": 0,
+      "cache_read": 452608,
+      "output": 18825,
+      "reasoning": 2215,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T05:33:49.093000Z",
+      "last": "2026-12-20T09:26:47.575000Z",
+      "sessions": 1,
+      "assistant_messages": 25
+    },
+    "deepseek-v4.1-flash-free": {
+      "input": 727997,
+      "cache_write": 0,
+      "cache_read": 8369536,
+      "output": 122924,
+      "reasoning": 71279,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T05:30:36.309000Z",
+      "last": "2026-12-20T07:30:26.197000Z",
+      "sessions": 1,
+      "assistant_messages": 99
+    },
+    "flint-v1.1-free": {
+      "input": 1649626,
+      "cache_write": 0,
+      "cache_read": 18944512,
+      "output": 135260,
+      "reasoning": 0,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T07:30:36.468000Z",
+      "last": "2026-12-20T09:56:24.363000Z",
+      "sessions": 2,
+      "assistant_messages": 177
+    },
+    "iceman-free": {
+      "input": 746023,
+      "cache_write": 0,
+      "cache_read": 43123200,
+      "output": 171239,
+      "reasoning": 81226,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T05:27:07.181000Z",
+      "last": "2026-12-20T11:44:31.261000Z",
+      "sessions": 1,
+      "assistant_messages": 414
+    },
+    "mimo-v2.6-flash-free": {
+      "input": 587780,
+      "cache_write": 0,
+      "cache_read": 8595200,
+      "output": 103951,
+      "reasoning": 65035,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T05:31:58.715000Z",
+      "last": "2026-12-20T07:30:26.321000Z",
+      "sessions": 1,
+      "assistant_messages": 106
+    },
+    "nemotron-3.5-lightning-free": {
+      "input": 2175643,
+      "cache_write": 0,
+      "cache_read": 27335616,
+      "output": 100614,
+      "reasoning": 35089,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T09:26:58.425000Z",
+      "last": "2026-12-20T11:40:09.965000Z",
+      "sessions": 1,
+      "assistant_messages": 198
+    },
+    "subq-savant-1.4-free": {
+      "input": 5336068,
+      "cache_write": 0,
+      "cache_read": 108256768,
+      "output": 289700,
+      "reasoning": 156033,
+      "cost_usd": 0.0,
+      "first": "2026-12-20T09:56:32.922000Z",
+      "last": "2026-12-20T11:35:47.127000Z",
+      "sessions": 2,
+      "assistant_messages": 403
+    }
+  },
+  "session_totals_match": true,
+  "session_totals": {
+    "input": 11312432,
+    "output": 942513,
+    "reasoning": 410877,
+    "cache_read": 215077440,
+    "cache_write": 0,
+    "cost_usd": 0.0
+  },
+  "message_totals": {
+    "input": 11312432,
+    "cache_write": 0,
+    "cache_read": 215077440,
+    "output": 942513,
+    "reasoning": 410877,
+    "cost_usd": 0.0
+  },
+  "since": "2026-12-20T04:18:10Z"
+}

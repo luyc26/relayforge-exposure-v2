@@ -15,6 +15,17 @@ RelayForge is a reusable autonomous software factory. Its mandates describe owne
 
 Different models provide independent implementation and review perspectives. Each seat uses one persistent BAND identity and a new room-scoped OpenCode session. No saved or shared conversational memory is carried into the run.
 
+### Actual runtime recovery
+
+The table above records the initial model assignments. During the run, the hosted free tiers of `deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `flint-v1.1-free`, and `big-pickle` returned explicit usage-limit errors. The launcher recovered without adding any human task, design hint, approval, or stage rerun:
+
+- Systems Engineer: `deepseek-v4.1-flash-free` → `flint-v1.1-free` → `subq-savant-1.4-free`.
+- Product Engineer: `mimo-v2.6-flash-free` → `flint-v1.1-free` → `subq-savant-1.4-free`.
+- Quality Engineer: `big-pickle` for Stage 1 → `nemotron-3.5-lightning-free` for Stages 2–4.
+- Delivery Manager remained on `iceman-free`.
+
+Each recovery stopped the old seat process, aborted the failed request, and reconnected the same BAND identity and room-scoped OpenCode session. There was never intentionally more than one process for a seat. All listed models reported zero hosted cost; `usage.json` is exported from the actual OpenCode database after the run.
+
 ## Runtime and workspace
 
 - Python 3.12 with `band-sdk[opencode]==6.0.1` and OpenCode 1.19.6.
